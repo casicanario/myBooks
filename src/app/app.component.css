@@ -1,0 +1,17 @@
+/* src/app/app.component.css */
+.main-content {
+  margin-top: 70px; /* Espacio para el header fijo */
+  min-height: calc(100vh - 70px);
+}
+
+/* Estilos globales para el proyecto */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}
