@@ -29,7 +29,6 @@
       }
     }
   },
-  "defaultProject": "MyBooks",
   "cli": {
     "analytics": false
   }
