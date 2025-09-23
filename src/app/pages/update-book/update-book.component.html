@@ -1,0 +1,211 @@
+<div class="update-book-container">
+  <div class="update-book-card">
+    <div class="card-header">
+      <h2>
+        <i class="fas fa-edit"></i>
+        Actualizar Libro
+      </h2>
+      <p class="subtitle">Modifica los datos del libro</p>
+    </div>
+
+    <div class="card-body" *ngIf="!isLoading; else loadingTemplate">
+      <form [formGroup]="updateBookForm" (ngSubmit)="onSubmit()" class="update-book-form">
+        <div class="form-grid">
+          <!-- Título -->
+          <div class="form-group">
+            <label for="title" class="form-label">
+              <i class="fas fa-book"></i>
+              Título *
+            </label>
+            <input 
+              type="text" 
+              id="title" 
+              formControlName="title" 
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('title')"
+              placeholder="Ingresa el título del libro">
+            <div class="invalid-feedback" *ngIf="isFieldInvalid('title')">
+              {{ getFieldError('title') }}
+            </div>
+          </div>
+
+          <!-- Autor -->
+          <div class="form-group">
+            <label for="author" class="form-label">
+              <i class="fas fa-user"></i>
+              Autor *
+            </label>
+            <input 
+              type="text" 
+              id="author" 
+              formControlName="author" 
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('author')"
+              placeholder="Ingresa el autor del libro">
+            <div class="invalid-feedback" *ngIf="isFieldInvalid('author')">
+              {{ getFieldError('author') }}
+            </div>
+          </div>
+
+          <!-- Género -->
+          <div class="form-group">
+            <label for="genre" class="form-label">
+              <i class="fas fa-tags"></i>
+              Género *
+            </label>
+            <select 
+              id="genre" 
+              formControlName="genre" 
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('genre')">
+              <option value="">Selecciona un género</option>
+              <option *ngFor="let genre of genres" [value]="genre">{{ genre }}</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="isFieldInvalid('genre')">
+              {{ getFieldError('genre') }}
+            </div>
+          </div>
+
+          <!-- Precio -->
+          <div class="form-group">
+            <label for="price" class="form-label">
+              <i class="fas fa-dollar-sign"></i>
+              Precio *
+            </label>
+            <input 
+              type="number" 
+              id="price" 
+              formControlName="price" 
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('price')"
+              placeholder="0.00"
+              min="0.01"
+              step="0.01">
+            <div class="invalid-feedback" *ngIf="isFieldInvalid('price')">
+              {{ getFieldError('price') }}
+            </div>
+          </div>
+
+          <!-- ISBN -->
+          <div class="form-group">
+            <label for="isbn" class="form-label">
+              <i class="fas fa-barcode"></i>
+              ISBN
+            </label>
+            <input 
+              type="text" 
+              id="isbn" 
+              formControlName="isbn" 
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('isbn')"
+              placeholder="978-0-123456-78-9">
+            <div class="invalid-feedback" *ngIf="isFieldInvalid('isbn')">
+              {{ getFieldError('isbn') }}
+            </div>
+          </div>
+
+          <!-- Páginas -->
+          <div class="form-group">
+            <label for="pages" class="form-label">
+              <i class="fas fa-file-alt"></i>
+              Páginas
+            </label>
+            <input 
+              type="number" 
+              id="pages" 
+              formControlName="pages" 
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('pages')"
+              placeholder="Número de páginas"
+              min="1">
+            <div class="invalid-feedback" *ngIf="isFieldInvalid('pages')">
+              {{ getFieldError('pages') }}
+            </div>
+          </div>
+
+          <!-- Fecha de publicación -->
+          <div class="form-group">
+            <label for="publishedDate" class="form-label">
+              <i class="fas fa-calendar"></i>
+              Fecha de Publicación
+            </label>
+            <input 
+              type="date" 
+              id="publishedDate" 
+              formControlName="publishedDate" 
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('publishedDate')">
+            <div class="invalid-feedback" *ngIf="isFieldInvalid('publishedDate')">
+              {{ getFieldError('publishedDate') }}
+            </div>
+          </div>
+
+          <!-- URL de imagen -->
+          <div class="form-group">
+            <label for="image" class="form-label">
+              <i class="fas fa-image"></i>
+              URL de Imagen
+            </label>
+            <input 
+              type="url" 
+              id="image" 
+              formControlName="image" 
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('image')"
+              placeholder="https://ejemplo.com/imagen.jpg">
+            <div class="invalid-feedback" *ngIf="isFieldInvalid('image')">
+              {{ getFieldError('image') }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Descripción (full width) -->
+        <div class="form-group full-width">
+          <label for="description" class="form-label">
+            <i class="fas fa-align-left"></i>
+            Descripción
+          </label>
+          <textarea 
+            id="description" 
+            formControlName="description" 
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('description')"
+            rows="4"
+            placeholder="Descripción del libro (opcional)"></textarea>
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('description')">
+            {{ getFieldError('description') }}
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="form-actions">
+          <button 
+            type="button" 
+            class="btn btn-secondary" 
+            (click)="onCancel()"
+            [disabled]="isLoading">
+            <i class="fas fa-times"></i>
+            Cancelar
+          </button>
+          <button 
+            type="submit" 
+            class="btn btn-primary" 
+            [disabled]="updateBookForm.invalid || isLoading">
+            <i class="fas fa-save" *ngIf="!isLoading"></i>
+            <i class="fas fa-spinner fa-spin" *ngIf="isLoading"></i>
+            {{ isLoading ? 'Actualizando...' : 'Actualizar Libro' }}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <ng-template #loadingTemplate>
+      <div class="loading-container">
+        <div class="loading-spinner">
+          <i class="fas fa-spinner fa-spin"></i>
+        </div>
+        <p>Cargando datos del libro...</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

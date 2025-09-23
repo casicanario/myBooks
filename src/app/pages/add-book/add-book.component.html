@@ -1,0 +1,138 @@
+<div class="add-book-page">
+  <div class="container">
+    <div class="page-header">
+      <h2>Añadir Nuevo Libro</h2>
+      <p>Completa la información del libro que deseas añadir a tu biblioteca</p>
+    </div>
+
+    <form [formGroup]="addBookForm" (ngSubmit)="onSubmit()" class="book-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="title">Título *</label>
+          <input 
+            type="text" 
+            id="title"
+            formControlName="title"
+            class="form-control"
+            [class.invalid]="addBookForm.get('title')?.invalid && addBookForm.get('title')?.touched"
+            placeholder="Título del libro">
+          <div class="error-messages" *ngIf="addBookForm.get('title')?.invalid && addBookForm.get('title')?.touched">
+            <small *ngIf="addBookForm.get('title')?.errors?.['required']">El título es obligatorio</small>
+            <small *ngIf="addBookForm.get('title')?.errors?.['minlength']">El título debe tener al menos 2 caracteres</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="author">Autor *</label>
+          <input 
+            type="text" 
+            id="author"
+            formControlName="author"
+            class="form-control"
+            [class.invalid]="addBookForm.get('author')?.invalid && addBookForm.get('author')?.touched"
+            placeholder="Nombre del autor">
+          <div class="error-messages" *ngIf="addBookForm.get('author')?.invalid && addBookForm.get('author')?.touched">
+            <small *ngIf="addBookForm.get('author')?.errors?.['required']">El autor es obligatorio</small>
+            <small *ngIf="addBookForm.get('author')?.errors?.['minlength']">El autor debe tener al menos 2 caracteres</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="genre">Género *</label>
+          <select 
+            id="genre"
+            formControlName="genre"
+            class="form-control"
+            [class.invalid]="addBookForm.get('genre')?.invalid && addBookForm.get('genre')?.touched">
+            <option value="">Selecciona un género</option>
+            <option value="Novela">Novela</option>
+            <option value="Ciencia Ficción">Ciencia Ficción</option>
+            <option value="Fantasía">Fantasía</option>
+            <option value="Biografía">Biografía</option>
+            <option value="Historia">Historia</option>
+            <option value="Ensayo">Ensayo</option>
+            <option value="Poesía">Poesía</option>
+            <option value="Teatro">Teatro</option>
+            <option value="Fábula">Fábula</option>
+            <option value="Otros">Otros</option>
+          </select>
+          <div class="error-messages" *ngIf="addBookForm.get('genre')?.invalid && addBookForm.get('genre')?.touched">
+            <small *ngIf="addBookForm.get('genre')?.errors?.['required']">El género es obligatorio</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Precio (€) *</label>
+          <input 
+            type="number" 
+            id="price"
+            formControlName="price"
+            class="form-control"
+            [class.invalid]="addBookForm.get('price')?.invalid && addBookForm.get('price')?.touched"
+            placeholder="0.00"
+            step="0.01"
+            min="0">
+          <div class="error-messages" *ngIf="addBookForm.get('price')?.invalid && addBookForm.get('price')?.touched">
+            <small *ngIf="addBookForm.get('price')?.errors?.['required']">El precio es obligatorio</small>
+            <small *ngIf="addBookForm.get('price')?.errors?.['min']">El precio debe ser mayor a 0</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="isbn">ISBN</label>
+          <input 
+            type="text" 
+            id="isbn"
+            formControlName="isbn"
+            class="form-control"
+            placeholder="978-0000000000">
+        </div>
+
+        <div class="form-group">
+          <label for="pages">Páginas</label>
+          <input 
+            type="number" 
+            id="pages"
+            formControlName="pages"
+            class="form-control"
+            [class.invalid]="addBookForm.get('pages')?.invalid && addBookForm.get('pages')?.touched"
+            placeholder="0"
+            min="1">
+          <div class="error-messages" *ngIf="addBookForm.get('pages')?.invalid && addBookForm.get('pages')?.touched">
+            <small *ngIf="addBookForm.get('pages')?.errors?.['min']">El número de páginas debe ser mayor a 0</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="description">Descripción</label>
+        <textarea 
+          id="description"
+          formControlName="description"
+          class="form-control"
+          placeholder="Describe el contenido del libro..."
+          rows="4"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button 
+          type="button" 
+          class="btn btn-secondary"
+          (click)="onCancel()">
+          Cancelar
+        </button>
+        <button 
+          type="submit" 
+          class="btn btn-primary"
+          [disabled]="addBookForm.invalid || isSubmitting">
+          <span *ngIf="!isSubmitting">Añadir Libro</span>
+          <span *ngIf="isSubmitting">Añadiendo...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

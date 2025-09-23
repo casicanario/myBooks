@@ -1,1 +1,159 @@
-<p>books works!</p>
+<div class="books-container">
+  <div class="books-header">
+    <div class="header-content">
+      <h1>
+        <i class="fas fa-book-open"></i>
+        Mi Biblioteca
+      </h1>
+      <p class="subtitle">Gestiona tu colección de libros</p>
+    </div>
+  </div>
+
+  <div class="books-body">
+    <!-- Barra de búsqueda y acciones -->
+    <div class="toolbar">
+      <div class="search-section">
+        <div class="search-bar">
+          <i class="fas fa-search search-icon"></i>
+          <input 
+            type="text" 
+            [(ngModel)]="searchTerm" 
+            (input)="onSearchInput()"
+            (keyup.enter)="searchBooks()"
+            placeholder="Buscar por título, autor o género..."
+            class="search-input">
+          <button 
+            *ngIf="searchTerm" 
+            (click)="clearSearch()" 
+            class="clear-btn"
+            title="Limpiar búsqueda">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <button (click)="searchBooks()" class="btn btn-search">
+          <i class="fas fa-search"></i>
+          Buscar
+        </button>
+      </div>
+      
+      <button (click)="addBook()" class="btn btn-primary">
+        <i class="fas fa-plus"></i>
+        Añadir Libro
+      </button>
+    </div>
+
+    <!-- Loading state -->
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+      </div>
+      <p>Cargando libros...</p>
+    </div>
+
+    <!-- Lista de libros -->
+    <div *ngIf="!isLoading" class="books-content">
+      <!-- Stats -->
+      <div class="books-stats" *ngIf="books.length > 0">
+        <div class="stat-card">
+          <i class="fas fa-book"></i>
+          <div class="stat-info">
+            <span class="stat-number">{{ filteredBooks.length }}</span>
+            <span class="stat-label">{{ filteredBooks.length === 1 ? 'Libro' : 'Libros' }}</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-filter"></i>
+          <div class="stat-info">
+            <span class="stat-number">{{ books.length }}</span>
+            <span class="stat-label">Total</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid de libros -->
+      <div class="books-grid" *ngIf="filteredBooks.length > 0">
+        <div *ngFor="let book of filteredBooks; let i = index" 
+             class="book-card" 
+             [style.animation-delay]="(i * 0.1) + 's'">
+          
+          <!-- Imagen del libro -->
+          <div class="book-image">
+            <img 
+              [src]="book.image || '/assets/images/default-book.png'" 
+              [alt]="book.title"
+              (error)="$event.target.src='/assets/images/default-book.png'">
+            <div class="book-overlay">
+              <button (click)="viewBook(book)" class="overlay-btn">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Información del libro -->
+          <div class="book-info">
+            <h3 class="book-title">{{ book.title }}</h3>
+            <p class="book-author">
+              <i class="fas fa-user"></i>
+              {{ book.author }}
+            </p>
+            <p class="book-genre">
+              <i class="fas fa-tag"></i>
+              {{ book.genre }}
+            </p>
+            <div class="book-details">
+              <span class="book-price" *ngIf="book.price">
+                <i class="fas fa-dollar-sign"></i>
+                ${{ book.price }}
+              </span>
+              <span class="book-pages" *ngIf="book.pages">
+                <i class="fas fa-file-alt"></i>
+                {{ book.pages }} pág.
+              </span>
+            </div>
+            <p class="book-description" *ngIf="book.description">
+              {{ book.description.length > 100 ? (book.description | slice:0:100) + '...' : book.description }}
+            </p>
+          </div>
+
+          <!-- Acciones del libro -->
+          <div class="book-actions">
+            <button (click)="editBook(book)" class="btn btn-edit" title="Editar libro">
+              <i class="fas fa-edit"></i>
+              Editar
+            </button>
+            <button (click)="deleteBook(book)" class="btn btn-delete" title="Eliminar libro">
+              <i class="fas fa-trash"></i>
+              Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mensaje cuando no hay libros -->
+      <div *ngIf="filteredBooks.length === 0 && books.length > 0" class="no-results">
+        <div class="no-results-icon">
+          <i class="fas fa-search"></i>
+        </div>
+        <h3>No se encontraron libros</h3>
+        <p>No hay libros que coincidan con tu búsqueda: "{{ searchTerm }}"</p>
+        <button (click)="clearSearch()" class="btn btn-secondary">
+          <i class="fas fa-undo"></i>
+          Mostrar todos los libros
+        </button>
+      </div>
+
+      <!-- Mensaje cuando no hay libros en absoluto -->
+      <div *ngIf="books.length === 0" class="empty-library">
+        <div class="empty-icon">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <h3>Tu biblioteca está vacía</h3>
+        <p>¡Comienza agregando tu primer libro a la colección!</p>
+        <button (click)="addBook()" class="btn btn-primary btn-large">
+          <i class="fas fa-plus"></i>
+          Añadir mi primer libro
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

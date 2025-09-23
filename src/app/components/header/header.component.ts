@@ -24,6 +24,21 @@ export class HeaderComponent implements OnInit {
     this.isMenuOpen = false;
   }
 
+  navigateToLogin(): void {
+    this.router.navigate(['/login']);
+    this.isMenuOpen = false;
+  }
+
+  navigateToRegister(): void {
+    this.router.navigate(['/register']);
+    this.isMenuOpen = false;
+  }
+
+  navigateToAddBook(): void {
+    this.router.navigate(['/add-book']);
+    this.isMenuOpen = false;
+  }
+
   navigateToHome(): void {
     this.router.navigate(['/']);
     this.isMenuOpen = false;

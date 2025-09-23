@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-form-register',
@@ -10,7 +12,11 @@ export class FormRegisterComponent implements OnInit {
   registerForm!: FormGroup;
   isSubmitting = false;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(
+    private fb: FormBuilder,
+    private toastr: ToastrService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.registerForm = this.fb.group({
@@ -41,12 +47,14 @@ export class FormRegisterComponent implements OnInit {
       
       // Simular proceso de registro
       setTimeout(() => {
-        alert('¡Registro exitoso! Bienvenido a MyBooks');
+        this.toastr.success(`¡Bienvenido ${formData.name}!`, 'Registro exitoso');
         this.registerForm.reset();
         this.isSubmitting = false;
+        this.router.navigate(['/login']);
       }, 2000);
     } else {
       this.markFormGroupTouched();
+      this.toastr.warning('Por favor, completa todos los campos correctamente', 'Formulario inválido');
     }
   }
 
